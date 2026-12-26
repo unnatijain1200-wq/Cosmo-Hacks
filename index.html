@@ -1,7 +1,322 @@
-<!DOCTYPE HTML>
-<Html lang= eng>
-    <head>
-        <meta charset="UTF-8">
+<!DOCTYPE html>
+<html lang="en">
 
-    </head>
-</Html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COSMO UNIVERSITY</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <h2>✦ COSMO UNIVERSITY</h2>
+        <nav>
+            <button onclick="showRoom('library')">Campus</button>
+            <button onclick="showRoom('dashboard')">Dashboard</button>
+        </nav>
+        <div class="student-info">
+            <span id="studentName">Student</span>
+            <span id="studentXP">⭐ 0 XP</span>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Welcome -->
+        <section id="welcome" class="screen active">
+            <div class="welcome-content">
+                <p class="eyebrow">YOUR LEARNING ADVENTURE STARTS HERE</p>
+                <h1>Welcome to<br>COSMO UNIVERSITY</h1>
+                <p>Explore. Experiment. Discover.</p>
+                <input type="text" id="nameInput" placeholder="Enter your student name">
+                <button class="primary-btn" onclick="enterUniversity()">
+                    Enter University →
+                </button>
+            </div>
+        </section>
+
+        <!-- University Library -->
+        <section id="library" class="screen">
+            <div class="room-banner">
+                <p class="eyebrow">YOUR STARTING LOCATION</p>
+                <h1>University Library</h1>
+                <p>Welcome to your campus. Choose a laboratory to begin.</p>
+            </div>
+
+            <div class="room-image library-image">
+                <div class="character">
+                    <span id="avatar">🧑‍🎓</span>
+                    <small id="libraryStudentName">Student</small>
+                </div>
+            </div>
+
+            <div class="room-actions">
+                <button class="primary-btn" onclick="enterCampus()">
+                    🎮 Explore Campus
+                    <button class="primary-btn" onclick="enterCampus()">
+                        🎮 Explore Campus
+                    </button>
+                </button>
+                <button onclick="chooseSubject('mechanics')">
+                    ⚙️ Mechanics Lab
+                </button>
+                <button onclick="chooseSubject('biology')">
+                    🧬 Biology Lab
+                </button>
+                <button onclick="chooseSubject('mechanicalBiology')">
+                    🦾 Mechanical Biology Lab
+                </button>
+                <button onclick="showRoom('dashboard')">
+                    🏆 View Dashboard
+                </button>
+            </div>
+        </section>
+        <section id="campusGame" class="screen">
+
+            <div class="room-banner">
+                <p class="eyebrow">YOUR VIRTUAL UNIVERSITY</p>
+                <h1>Explore COSMO UNIVERSITY</h1>
+                <p>Walk around campus and visit your laboratories.</p>
+            </div>
+
+            <div id="game-container"></div>
+
+            <p class="game-controls">
+                <strong>Controls:</strong>
+                WASD / Arrow Keys = Move |
+                E = Enter Laboratory |
+                ESC = Return to Library
+            </p>
+
+            <button class="back-btn" onclick="showRoom('library')">
+                ← Back to Library
+            </button>
+
+        </section>
+        <!-- PIXEL ART GAME CAMPUS -->
+        <section id="campusGame" class="screen">
+            <div class="room-banner">
+                <p class="eyebrow">YOUR VIRTUAL UNIVERSITY</p>
+                <h1>Explore COSMO UNIVERSITY</h1>
+                <p>Walk around campus and visit your laboratories.</p>
+            </div>
+
+            <div id="game-container"></div>
+
+            <p class="game-controls">
+                <strong>Controls:</strong>
+                WASD / Arrow Keys = Move |
+                E = Enter Laboratory |
+                ESC = Return to Library
+            </p>
+
+            <button class="back-btn" onclick="showRoom('library')">
+                ← Back to Library
+            </button>
+        </section>
+
+        <!-- Difficulty Selection -->
+        <section id="modeSelect" class="screen">
+            <div class="room-banner">
+                <p class="eyebrow">CHOOSE YOUR CHALLENGE</p>
+                <h1 id="modeSubjectTitle">Select Your Mode</h1>
+                <p>Choose your difficulty level before entering the laboratory.</p>
+            </div>
+
+            <div class="mode-grid">
+                <button class="mode-card" onclick="selectMode(1)">
+                    <span class="mode-number">01</span>
+                    <h2>Mode 1</h2>
+                    <h3>Basic</h3>
+                    <p>Build your foundations and learn the essentials.</p>
+                    <span class="mode-reward">⭐ 50 XP per task</span>
+                </button>
+
+                <button class="mode-card" onclick="selectMode(2)">
+                    <span class="mode-number">02</span>
+                    <h2>Mode 2</h2>
+                    <h3>Intermediate</h3>
+                    <p>Apply your knowledge to more challenging problems.</p>
+                    <span class="mode-reward">⭐ 100 XP per task</span>
+                </button>
+
+                <button class="mode-card" onclick="selectMode(3)">
+                    <span class="mode-number">03</span>
+                    <h2>Mode 3</h2>
+                    <h3>Advanced</h3>
+                    <p>Test your knowledge with advanced challenges.</p>
+                    <span class="mode-reward">⭐ 150 XP per task</span>
+                </button>
+            </div>
+
+            <button class="back-btn" onclick="showRoom('library')">
+                ← Back to Library
+            </button>
+        </section>
+
+        <!-- Mechanics Lab -->
+        <section id="mechanics" class="screen">
+            <div class="room-banner">
+                <p class="eyebrow">SUBJECT LABORATORY</p>
+                <h1>⚙️ Mechanics Lab</h1>
+                <p>Explore machines, forces and engineering.</p>
+                <p class="mode-indicator" id="mechanicsMode"></p>
+            </div>
+
+            <div class="room-image mechanics-image">
+                <h2>Mechanical Research Laboratory</h2>
+                <div id="mechanics-game-container"></div>
+
+                <p class="game-controls">
+                    WASD / Arrow Keys = Move |
+                    E = Interact with equipment
+                </p>
+            </div>
+
+            <div class="task-list">
+                <h2>Your Assigned Challenge</h2>
+                <div id="mechanicsAssignedTask">
+                    Your challenge will appear here.
+                </div>
+                <button class="primary-btn" onclick="startAssignedTask()">
+                    Start Task →
+                </button>
+                <button onclick="changeTask()">↻ Change Task</button>
+            </div>
+
+            <button class="back-btn" onclick="showRoom('modeSelect')">
+                ← Change Difficulty
+            </button>
+            <button class="back-btn" onclick="showRoom('library')">
+                ← Back to Library
+            </button>
+        </section>
+
+        <!-- Biology Lab -->
+        <section id="biology" class="screen">
+            <div class="room-banner">
+                <p class="eyebrow">SUBJECT LABORATORY</p>
+                <h1>🧬 Biology Lab</h1>
+                <p>Discover the science of living organisms.</p>
+                <p class="mode-indicator" id="biologyMode"></p>
+            </div>
+
+            <div class="room-image biology-image">
+                <h2>Biological Research Laboratory</h2>
+            </div>
+
+            <div class="task-list">
+                <h2>Your Assigned Challenge</h2>
+                <div id="biologyAssignedTask">
+                    Your challenge will appear here.
+                </div>
+                <button class="primary-btn" onclick="startAssignedTask()">
+                    Start Task →
+                </button>
+                <button onclick="changeTask()">↻ Change Task</button>
+            </div>
+
+            <button class="back-btn" onclick="showRoom('modeSelect')">
+                ← Change Difficulty
+            </button>
+            <button class="back-btn" onclick="showRoom('library')">
+                ← Back to Library
+            </button>
+        </section>
+
+        <!-- Mechanical Biology Lab -->
+        <section id="mechanicalBiology" class="screen">
+            <div class="room-banner">
+                <p class="eyebrow">INTERDISCIPLINARY LABORATORY</p>
+                <h1>🦾 Mechanical Biology Lab</h1>
+                <p>Explore the intersection of biological systems and mechanical engineering.</p>
+                <p class="mode-indicator" id="mechanicalBiologyMode"></p>
+            </div>
+
+            <div class="room-image mechanical-biology-image">
+                <h2>Biomechanics Research Laboratory</h2>
+            </div>
+
+            <div class="task-list">
+                <h2>Your Assigned Challenge</h2>
+                <div id="mechanicalBiologyAssignedTask">
+                    Your challenge will appear here.
+                </div>
+                <button class="primary-btn" onclick="startAssignedTask()">
+                    Start Task →
+                </button>
+                <button onclick="changeTask()">↻ Change Task</button>
+            </div>
+
+            <button class="back-btn" onclick="showRoom('modeSelect')">
+                ← Change Difficulty
+            </button>
+            <button class="back-btn" onclick="showRoom('library')">
+                ← Back to Library
+            </button>
+        </section>
+
+        <!-- Separate Task Room -->
+        <section id="taskRoom" class="screen">
+            <div class="room-banner">
+                <p class="eyebrow">INTERACTIVE TASK ROOM</p>
+                <h1 id="taskTitle">Your Task</h1>
+                <p id="taskDescription">Complete the challenge below.</p>
+                <p id="taskMode" class="mode-indicator"></p>
+            </div>
+
+            <div class="task-room-panel">
+                <h2>Assigned Challenge</h2>
+                <div id="taskContent"></div>
+                <p id="taskFeedback"></p>
+                <button id="completeTaskBtn" class="primary-btn" onclick="completeTask()">
+                    Submit Answer
+                </button>
+            </div>
+
+            <button class="back-btn" onclick="returnToLab()">
+                ← Back to Laboratory
+            </button>
+        </section>
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="screen">
+            <div class="room-banner">
+                <p class="eyebrow">YOUR ACADEMIC PROGRESS</p>
+                <h1>Student Dashboard</h1>
+                <p>Track your learning journey.</p>
+            </div>
+
+            <div class="dashboard-cards">
+                <div class="stat-card">
+                    <h2 id="dashboardXP">0</h2>
+                    <p>Total XP</p>
+                </div>
+                <div class="stat-card">
+                    <h2 id="dashboardTasks">0</h2>
+                    <p>Tasks Completed</p>
+                </div>
+                <div class="stat-card">
+                    <h2 id="dashboardLevel">1</h2>
+                    <p>Student Level</p>
+                </div>
+            </div>
+
+            <h2>Completed Tasks</h2>
+            <ul id="completedList"></ul>
+
+            <button class="back-btn" onclick="showRoom('library')">
+                ← Return to Library
+            </button>
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
+    <script src="script.js"></script>
+    <script src="game.js"></script>
+</body>
+
+</html>

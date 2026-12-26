@@ -1,0 +1,696 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f2f4f5;
+    color: #26343d;
+}
+
+.topbar {
+    min-height: 75px;
+    padding: 15px 5%;
+    background: #172b38;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.topbar h2 {
+    letter-spacing: 1px;
+    font-size: 20px;
+}
+
+nav {
+    display: flex;
+    gap: 12px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+    transform: none;
+}
+
+nav button {
+    background: transparent;
+    color: white;
+}
+
+.student-info {
+    display: flex;
+    gap: 15px;
+    font-size: 14px;
+}
+
+/* ==========================================
+   SCREEN NAVIGATION
+========================================== */
+
+.screen {
+    display: none;
+    padding: 35px 6%;
+    min-height: calc(100vh - 75px);
+}
+
+.screen.active {
+    display: block;
+}
+
+/* ==========================================
+   WELCOME SCREEN
+========================================== */
+
+#welcome.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: linear-gradient(120deg, #172b38, #426579);
+    color: white;
+    text-align: center;
+}
+
+.welcome-content {
+    max-width: 650px;
+}
+
+.welcome-content h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    margin: 18px 0;
+}
+
+.welcome-content p {
+    margin-bottom: 20px;
+}
+
+.eyebrow {
+    color: #b28b55;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+#welcome .eyebrow {
+    color: #e6c89e;
+}
+
+input {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    padding: 15px;
+    border-radius: 8px;
+    border: none;
+    margin: 25px auto 12px;
+    font-size: 15px;
+}
+
+.primary-btn {
+    background: #bd9560;
+    color: white;
+    font-weight: bold;
+}
+
+/* ==========================================
+   ROOM HEADINGS
+========================================== */
+
+.room-banner {
+    margin-bottom: 25px;
+}
+
+.room-banner h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.room-banner p {
+    color: #66747d;
+}
+
+.mode-indicator {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 9px 14px;
+    border-radius: 20px;
+    background: #e6e0d5;
+    color: #624a2d !important;
+    font-weight: bold;
+}
+
+/* ==========================================
+   ROOM VISUALS
+========================================== */
+
+.room-image {
+    min-height: 310px;
+    border-radius: 18px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    color: white;
+    text-align: center;
+    background-size: cover;
+    background-position: center;
+}
+
+.library-image {
+    background:
+        linear-gradient(90deg, #263b43aa, #263b4340),
+        linear-gradient(135deg, #b59a76, #435b60 55%, #263c48);
+}
+
+.mechanics-image {
+    background:
+        linear-gradient(135deg, #273e50, #657d8a 55%, #b3a68e);
+}
+
+.biology-image {
+    background:
+        linear-gradient(135deg, #294d48, #6c9880 55%, #c1d0b6);
+}
+
+.mechanical-biology-image {
+    background:
+        linear-gradient(135deg, #263b45, #557e79 55%, #a7ad98);
+}
+
+.character {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    background: #172b38cc;
+    padding: 12px 20px;
+    border-radius: 12px;
+}
+
+.character span {
+    font-size: 45px;
+}
+
+.character small {
+    color: white;
+}
+
+/* ==========================================
+   LIBRARY ACTIONS
+========================================== */
+
+.room-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.room-actions button,
+.task-list button {
+    background: white;
+    color: #26343d;
+    border: 1px solid #dce1e4;
+    padding: 18px;
+    text-align: left;
+}
+
+/* ==========================================
+   DIFFICULTY MODE CARDS
+========================================== */
+
+.mode-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.mode-card {
+    background: white;
+    color: #26343d;
+    border: 1px solid #dce1e4;
+    border-radius: 15px;
+    padding: 28px 22px;
+    min-height: 240px;
+    text-align: left;
+}
+
+.mode-card:hover {
+    border-color: #bd9560;
+    box-shadow: 0 10px 25px #26343d18;
+}
+
+.mode-number {
+    display: block;
+    color: #bd9560;
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.mode-card h2 {
+    margin-bottom: 5px;
+}
+
+.mode-card h3 {
+    color: #a47a48;
+    margin-bottom: 12px;
+}
+
+.mode-card p {
+    color: #66747d;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.mode-reward {
+    font-weight: bold;
+    color: #9b773e;
+}
+
+/* ==========================================
+   TASK AREA
+========================================== */
+
+.task-list,
+.task-room-panel {
+    margin-top: 30px;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #26343d08;
+}
+
+.task-list h2,
+.task-room-panel h2 {
+    margin-bottom: 20px;
+}
+
+.task-list>div {
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.task-list h3 {
+    margin-bottom: 10px;
+    color: #263d4b;
+}
+
+.task-list>button {
+    display: inline-block;
+    margin: 8px 8px 0 0;
+}
+
+.task-room-panel {
+    max-width: 850px;
+}
+
+#taskContent {
+    line-height: 2;
+    margin-top: 15px;
+}
+
+#taskContent label {
+    display: block;
+    padding: 12px;
+    margin: 8px 0;
+    background: #f2f4f5;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#taskContent label:hover {
+    background: #e6e0d5;
+}
+
+#taskContent input {
+    display: inline-block;
+    width: auto;
+    margin: 0 10px 0 0;
+}
+
+#taskFeedback {
+    margin: 18px 0;
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   NAVIGATION BUTTONS
+========================================== */
+
+.back-btn {
+    margin-top: 25px;
+    margin-right: 8px;
+    background: #263d4b;
+    color: white;
+}
+
+/* ==========================================
+   DASHBOARD
+========================================== */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.stat-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.stat-card h2 {
+    color: #b28b55;
+    font-size: 35px;
+    margin-bottom: 8px;
+}
+
+#completedList {
+    background: white;
+    padding: 25px 45px;
+    border-radius: 12px;
+    line-height: 2;
+    margin-top: 15px;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 750px) {
+    .mode-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .room-banner h1 {
+        font-size: 27px;
+    }
+}
+
+@media (max-width: 650px) {
+    .topbar {
+        justify-content: center;
+    }
+
+    .room-actions {
+        flex-direction: column;
+    }
+
+    .room-actions button {
+        width: 100%;
+    }
+
+    .student-info {
+        justify-content: center;
+    }
+
+    .task-list>button {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   COSMO UNIVERSITY PIXEL ART GAME
+========================================== */
+
+#campusGame {
+    padding: 25px 4%;
+}
+
+#game-container {
+    width: 100%;
+    max-width: 1100px;
+    height: 620px;
+    margin: 20px auto;
+    overflow: hidden;
+    border: 5px solid #172b38;
+    border-radius: 12px;
+    background: #78a96b;
+    box-shadow: 0 8px 25px #172b3825;
+}
+
+#game-container canvas {
+    display: block;
+    max-width: 100%;
+}
+
+.game-controls {
+    text-align: center;
+    color: #52616a;
+    line-height: 1.8;
+    margin: 15px 0;
+}
+
+@media (max-width: 750px) {
+    #game-container {
+        height: 450px;
+    }
+}
+
+/* COSMO UNIVERSITY GAME */
+
+#campusGame {
+    padding: 25px 4%;
+}
+
+#game-container {
+    width: 100%;
+    max-width: 1100px;
+    height: 620px;
+    margin: 20px auto;
+    overflow: hidden;
+    border: 5px solid #172b38;
+    border-radius: 12px;
+    background: #78a96b;
+    box-shadow: 0 8px 25px #172b3825;
+}
+
+#game-container canvas {
+    display: block;
+    max-width: 100%;
+}
+
+.game-controls {
+    text-align: center;
+    color: #52616a;
+    line-height: 1.8;
+    margin: 15px 0;
+}
+
+@media (max-width: 750px) {
+    #game-container {
+        height: 450px;
+    }
+}
+
+/* COSMO UNIVERSITY GAME */
+
+#campusGame {
+    padding: 25px 4%;
+}
+
+#game-container {
+    width: 100%;
+    max-width: 1100px;
+    height: 620px;
+    margin: 20px auto;
+    overflow: hidden;
+    border: 5px solid #172b38;
+    border-radius: 12px;
+    background: #78a96b;
+    box-shadow: 0 8px 25px #172b3825;
+}
+
+#game-container canvas {
+    display: block;
+    max-width: 100%;
+}
+
+.game-controls {
+    text-align: center;
+    color: #52616a;
+    line-height: 1.8;
+    margin: 15px 0;
+}
+
+@media (max-width: 750px) {
+    #game-container {
+        height: 450px;
+    }
+}
+
+/* COSMO UNIVERSITY GAME */
+
+#campusGame {
+    padding: 25px 4%;
+}
+
+#game-container {
+    width: 100%;
+    max-width: 1100px;
+    height: 620px;
+    margin: 20px auto;
+    overflow: hidden;
+    border: 5px solid #172b38;
+    border-radius: 12px;
+    background: #78a96b;
+    box-shadow: 0 8px 25px #172b3825;
+}
+
+#game-container canvas {
+    display: block;
+    max-width: 100%;
+}
+
+.game-controls {
+    text-align: center;
+    color: #52616a;
+    line-height: 1.8;
+    margin: 15px 0;
+}
+
+@media (max-width: 750px) {
+    #game-container {
+        height: 450px;
+    }
+}
+
+/* COSMO UNIVERSITY GAME */
+
+#campusGame {
+    padding: 25px 4%;
+}
+
+#game-container {
+    width: 100%;
+    max-width: 1100px;
+    height: 620px;
+    margin: 20px auto;
+    overflow: hidden;
+    border: 5px solid #172b38;
+    border-radius: 12px;
+    background: #78a96b;
+    box-shadow: 0 8px 25px #172b3825;
+}
+
+#game-container canvas {
+    display: block;
+    max-width: 100%;
+}
+
+.game-controls {
+    text-align: center;
+    color: #52616a;
+    line-height: 1.8;
+    margin: 15px 0;
+}
+
+@media (max-width: 750px) {
+    #game-container {
+        height: 450px;
+    }
+}
+
+/* COSMO UNIVERSITY GAME */
+
+#campusGame {
+    padding: 25px 4%;
+}
+
+#game-container {
+    width: 100%;
+    max-width: 1100px;
+    height: 620px;
+    margin: 20px auto;
+    overflow: hidden;
+    border: 5px solid #172b38;
+    border-radius: 12px;
+    background: #78a96b;
+    box-shadow: 0 8px 25px #172b3825;
+}
+
+#game-container canvas {
+    display: block;
+    max-width: 100%;
+}
+
+.game-controls {
+    text-align: center;
+    color: #52616a;
+    line-height: 1.8;
+    margin: 15px 0;
+}
+
+@media (max-width: 750px) {
+    #game-container {
+        height: 450px;
+    }
+}
+/* MECHANICS LAB GAME ROOM */
+
+#mechanics-game-container {
+    width: 100%;
+    max-width: 1100px;
+    height: 580px;
+    margin: 25px auto;
+    overflow: hidden;
+    border: 5px solid #172b38;
+    border-radius: 12px;
+    background: #b9a98b;
+    box-shadow: 0 8px 25px #172b3825;
+}
+
+#mechanics-game-container canvas {
+    display: block;
+    max-width: 100%;
+    image-rendering: pixelated;
+}
+
+/* Hide the old decorative banner in Mechanics */
+#mechanics .mechanics-image {
+    display: none;
+}
+
+@media (max-width: 750px) {
+    #mechanics-game-container {
+        height: 430px;
+    }
+}
