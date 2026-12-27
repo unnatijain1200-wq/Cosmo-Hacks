@@ -3,6 +3,10 @@
     padding: 0;
     box-sizing: border-box;
 }
+html, body {
+    min-height: 100%;
+    margin: 0;
+}
 
 body {
     font-family: 'Segoe UI', Arial, sans-serif;
@@ -77,6 +81,12 @@ nav button {
     display: block;
 }
 
+#library.active {
+    background:
+        linear-gradient(#f2f4f52d, #f2f4f52d),
+        url("./library-bg.png") center / cover no-repeat;
+}
+
 /* ==========================================
    WELCOME SCREEN
 ========================================== */
@@ -85,7 +95,7 @@ nav button {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 100vh;
+    min-height: 10vh;
     background: linear-gradient(120deg, #172b38, #426579);
     color: white;
     text-align: center;
@@ -146,8 +156,8 @@ input {
     margin-bottom: 10px;
 }
 
-.room-banner p {
-    color: #66747d;
+.room-banner p {     /*Color of text below University Library */
+    color: #083d15
 }
 
 .mode-indicator {
@@ -155,8 +165,8 @@ input {
     margin-top: 12px;
     padding: 9px 14px;
     border-radius: 20px;
-    background: #e6e0d5;
-    color: #624a2d !important;
+    background: #083d15;
+    color: #083d15 !important;
     font-weight: bold;
 }
 
@@ -179,11 +189,6 @@ input {
     background-position: center;
 }
 
-.library-image {
-    background:
-        linear-gradient(90deg, #263b43aa, #263b4340),
-        linear-gradient(135deg, #b59a76, #435b60 55%, #263c48);
-}
 
 .mechanics-image {
     background:
@@ -693,13 +698,51 @@ input {
     #mechanics-game-container {
         height: 430px;
     }
-}
-.hero {
+}/* Home screen layout */
+#library .home-layout {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
     width: 100%;
-    min-height: 100vh;
+    margin-top: 30px;
+}
 
-    background-image: url("./library-bg.png");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+/* Lab buttons aligned vertically on the left */
+#library .room-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Student profile positioned at the top right */
+#library .student-profile {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: auto;
+    padding: 20px;
+}
+
+/* Avatar positioning */
+#library .character {
+    position: static;
+    transform: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Avatar size */
+#library .character span {
+    font-size: 60px;
+}
+
+/* Student name */
+#library .character small {
+    font-size: 16px;
+    font-weight: bold;
 }

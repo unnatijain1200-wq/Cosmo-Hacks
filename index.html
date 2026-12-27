@@ -13,7 +13,7 @@
     <header class="topbar">
         <h2>✦ Just Imagine</h2>
         <nav>
-            <button onclick="showRoom('library')">Campus</button>
+            <button onclick="showRoom('library')"> Home</button>
             <button onclick="showRoom('dashboard')">Dashboard</button>
         </nav>
         <div class="student-info">
@@ -32,68 +32,56 @@
                 <p>Explore. Experiment. Discover.</p>
                 <input type="text" id="nameInput" placeholder="Enter your student name">
                 <button class="primary-btn" onclick="enterUniversity()">
-                    Let the Journey Begin →
+                    Let the Journey →
                 </button>
             </div>
         </section>
 
-        <!-- University Library -->
-        <section id="library" class="screen">
-            <div class="room-banner">
-                <p class="eyebrow">YOUR STARTING LOCATION</p>
-                <h1>University Library</h1>
-                <p>Welcome to your campus. Choose a laboratory to begin.</p>
-            </div>
+       <!-- University Library / Home -->
+<section id="library" class="screen">
 
-            <div class="room-image library-image">
-                <div class="character">
-                    <span id="avatar">🧑‍🎓</span>
-                    <small id="libraryStudentName">Student</small>
-                </div>
-            </div>
+  <div class="room-banner">
+    <p class="eyebrow">YOUR STARTING LOCATION</p>
+    <h1>University Library</h1>
+    <p>Welcome to your campus. Choose a laboratory to begin.</p>
+  </div>
 
-            <div class="room-actions">
-                <button class="primary-btn" onclick="enterCampus()">
-                    🎮 Explore Campus
+  <div class="home-layout">
 
-                    </button>
-                </button>
-                <button onclick="chooseSubject('mechanics')">
-                    ⚙️ Mechanics Lab
-                </button>
-                <button onclick="chooseSubject('biology')">
-                    🧬 Biology Lab
-                </button>
-                <button onclick="chooseSubject('mechanicalBiology')">
-                    🦾 Mechanical Biology Lab
-                </button>
-                <button onclick="showRoom('dashboard')">
-                    🏆 View Dashboard
-                </button>
-            </div>
-        </section>
-        <section id="campusGame" class="screen">
+    <!-- Lab buttons on the left -->
+    <div class="room-actions">
+      <button class="primary-btn" onclick="enterCampus()">
+        🎮 Explore Campus
+      </button>
 
-            <div class="room-banner">
-                <p class="eyebrow">YOUR VIRTUAL UNIVERSITY</p>
-                <h1>Explore COSMO UNIVERSITY</h1>
-                <p>Walk around campus and visit your laboratories.</p>
-            </div>
+      <button onclick="chooseSubject('mechanics')">
+        ⚙️ Mechanics Lab
+      </button>
 
-            <div id="game-container"></div>
+      <button onclick="chooseSubject('biology')">
+        🧬 Biology Lab
+      </button>
 
-            <p class="game-controls">
-                <strong>Controls:</strong>
-                WASD / Arrow Keys = Move |
-                E = Enter Laboratory |
-                ESC = Return to Library
-            </p>
+      <button onclick="chooseSubject('mechanicalBiology')">
+        🦾 Mechanical Biology Lab
+      </button>
 
-            <button class="back-btn" onclick="showRoom('library')">
-                ← Back to Library
-            </button>
+      <button onclick="showRoom('dashboard')">
+        🏆 View Dashboard
+      </button>
+    </div>
 
-        </section>
+    <!-- Avatar and student name on the top right -->
+    <div class="student-profile">
+      <div class="character">
+        <span id="avatar">🧑‍🎓</span>
+        <small id="libraryStudentName">Student</small>
+      </div>
+    </div>
+
+  </div>
+
+</section>
         <!-- PIXEL ART GAME CAMPUS -->
         <section id="campusGame" class="screen">
             <div class="room-banner">
