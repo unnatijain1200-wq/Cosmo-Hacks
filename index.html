@@ -82,6 +82,24 @@
   </div>
 
 </section>
+            <div class="room-actions">
+                <button class="primary-btn" onclick="enterCampus()">
+                    🎮 Explore Campus
+                </button>
+                <button onclick="chooseSubject('mechanics')">
+                    ⚙️ Mechanics Lab
+                </button>
+                <button onclick="chooseSubject('biology')">
+                    🧬 Biology Lab
+                </button>
+                <button onclick="chooseSubject('mechanicalBiology')">
+                    🦾 Mechanical Biology Lab
+                </button>
+                <button onclick="showRoom('dashboard')">
+                    🏆 View Dashboard
+                </button>
+            </div>
+        </section>
         <!-- PIXEL ART GAME CAMPUS -->
         <section id="campusGame" class="screen">
             <div class="room-banner">
@@ -143,8 +161,10 @@
             </button>
         </section>
 
+
         <!-- Mechanics Lab -->
         <section id="mechanics" class="screen">
+
             <div class="room-banner">
                 <p class="eyebrow">SUBJECT LABORATORY</p>
                 <h1>⚙️ Mechanics Lab</h1>
@@ -152,33 +172,39 @@
                 <p class="mode-indicator" id="mechanicsMode"></p>
             </div>
 
-            <div class="room-image mechanics-image">
-                <h2>Mechanical Research Laboratory</h2>
-                <div id="mechanics-game-container"></div>
+            <!-- ACTUAL GAME ROOM -->
+            <div id="mechanics-game-container"></div>
 
-                <p class="game-controls">
-                    WASD / Arrow Keys = Move |
-                    E = Interact with equipment
-                </p>
-            </div>
+            <p class="game-controls">
+                WASD / Arrow Keys = Move |
+                E = Interact with equipment
+            </p>
 
+            <!-- ASSIGNED TASK -->
             <div class="task-list">
                 <h2>Your Assigned Challenge</h2>
+
                 <div id="mechanicsAssignedTask">
                     Your challenge will appear here.
                 </div>
+
                 <button class="primary-btn" onclick="startAssignedTask()">
                     Start Task →
                 </button>
-                <button onclick="changeTask()">↻ Change Task</button>
+
+                <button onclick="changeTask()">
+                    ↻ Change Task
+                </button>
             </div>
 
             <button class="back-btn" onclick="showRoom('modeSelect')">
                 ← Change Difficulty
             </button>
+
             <button class="back-btn" onclick="showRoom('library')">
                 ← Back to Library
             </button>
+
         </section>
 
         <!-- Biology Lab -->

@@ -689,10 +689,7 @@ input {
     image-rendering: pixelated;
 }
 
-/* Hide the old decorative banner in Mechanics */
-#mechanics .mechanics-image {
-    display: none;
-}
+
 
 @media (max-width: 750px) {
     #mechanics-game-container {
